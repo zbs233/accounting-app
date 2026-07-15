@@ -7,6 +7,9 @@ import {
   deleteExpense,
   getCategories,
   getSubCategories,
+  addCategory,
+  updateCategory,
+  deleteCategory,
   getMonthStats,
   getMonthTotal,
   getMonthlyTrend,
@@ -59,6 +62,21 @@ function registerIpcHandlers(): void {
   // 获取二级小类
   ipcMain.handle('get-sub-categories', (_event, mainCategory: string) => {
     return getSubCategories(mainCategory)
+  })
+
+  // 添加分类
+  ipcMain.handle('add-category', (_event, data: { name: string; subName: string }) => {
+    return addCategory(data.name, data.subName)
+  })
+
+  // 更新分类
+  ipcMain.handle('update-category', (_event, data: { id: number; name: string; subName: string }) => {
+    return updateCategory(data.id, data.name, data.subName)
+  })
+
+  // 删除分类
+  ipcMain.handle('delete-category', (_event, id: number) => {
+    return deleteCategory(id)
   })
 
   // 添加消费记录

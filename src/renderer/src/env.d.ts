@@ -17,8 +17,10 @@ interface ExpenseRecord {
 
 // 分类类型
 interface CategoryItem {
+  id: number
   name: string
   sub_name: string
+  is_preset: number
 }
 
 // 月度统计类型
@@ -33,6 +35,9 @@ interface ElectronAPI {
   platform: string
   getCategories: () => Promise<CategoryItem[]>
   getSubCategories: (mainCategory: string) => Promise<string[]>
+  addCategory: (data: { name: string; subName: string }) => Promise<{ success: boolean; error?: string }>
+  updateCategory: (data: { id: number; name: string; subName: string }) => Promise<{ success: boolean; error?: string }>
+  deleteCategory: (id: number) => Promise<{ success: boolean; error?: string }>
   addExpense: (data: {
     amount: number
     categoryMain: string

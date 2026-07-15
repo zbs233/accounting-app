@@ -10,12 +10,24 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
   // ====== 分类相关 ======
   /** 获取所有分类 */
-  getCategories: (): Promise<Array<{ name: string; sub_name: string }>> =>
+  getCategories: (): Promise<Array<{ id: number; name: string; sub_name: string; is_preset: number }>> =>
     ipcRenderer.invoke('get-categories'),
 
   /** 获取某个一级分类下的所有二级小类 */
   getSubCategories: (mainCategory: string): Promise<string[]> =>
     ipcRenderer.invoke('get-sub-categories', mainCategory),
+
+  /** 添加新分类 */
+  addCategory: (data: { name: string; subName: string }): Promise<{ success: boolean; error?: string }> =>
+    ipcRenderer.invoke('add-category', data),
+
+  /** 更新分类 */
+  updateCategory: (data: { id: number; name: string; subName: string }): Promise<{ success: boolean; error?: string }> =>
+    ipcRenderer.invoke('update-category', data),
+
+  /** 删除分类 */
+  deleteCategory: (id: number): Promise<{ success: boolean; error?: string }> =>
+    ipcRenderer.invoke('delete-category', id),
 
   // ====== 消费记录相关 ======
   /** 添加一笔消费 */
