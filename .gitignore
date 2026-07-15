@@ -1,0 +1,23 @@
+# 依赖包（从网上下载的，别人可以自己下）
+node_modules/
+
+# 编译输出（自动生成的临时文件）
+out/
+
+# 打包输出（安装包太大，不存git）
+release/
+
+# Electron缓存
+.electron/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 环境变量文件
+.env
+.env.local
+
+# IDE配置
+.vscode/
+.idea/

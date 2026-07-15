@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(\"d:/cc/黑马记账app/node_modules/electron/dist/electron.exe\" -e \"const { app } = require\\('electron'\\); console.log\\('app:', typeof app\\); process.exit\\(0\\);\")",
+      "Bash(mv node_modules/electron node_modules/_e_temp)",
+      "Bash(\"./node_modules/_e_temp/dist/electron.exe\" test-main.js)",
+      "Bash(mv node_modules/_e_temp node_modules/electron)",
+      "Bash(cd \"d:/cc/黑马记账app\" && rm -rf node_modules package-lock.json && rm -rf \"C:/Users/ad/AppData/Local/electron/Cache\" && echo \"cleaned\")",
+      "Bash(./node_modules/.bin/electron --version)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\ad\\AppData\\Local\\electron\\Cache"
+    ]
+  }
+}
