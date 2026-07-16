@@ -7,7 +7,7 @@
     ]
   },
   "hooks": {
-    "PreToolUse": [
+    "PermissionRequest": [
       {
         "matcher": "Bash(git commit*)",
         "hooks": [
