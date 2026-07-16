@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   Card,
   Button,
@@ -50,6 +51,8 @@ function getCategoryColor(name: string): string {
  * 设置页 — 数据导出、备份恢复、分类管理、关于
  */
 function Settings(): React.ReactElement {
+  const navigate = useNavigate()
+
   // ====== 数据管理状态 ======
   const [exporting, setExporting] = useState(false)
   const [backingUp, setBackingUp] = useState(false)
@@ -556,6 +559,19 @@ function Settings(): React.ReactElement {
           scroll={{ y: 300 }}
         />
       </Modal>
+
+      {/* 休闲小游戏 */}
+      <Card title="🎮 休闲小游戏" style={{ marginBottom: 16 }}>
+        <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 8 }}>
+          工作之余放松一下，小游戏和记账功能互不影响
+        </Text>
+        <Button
+          icon={<span>🐍</span>}
+          onClick={() => navigate('/snake')}
+        >
+          贪吃蛇
+        </Button>
+      </Card>
 
       {/* 关于 */}
       <Card title="ℹ️ 关于">

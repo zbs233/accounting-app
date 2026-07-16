@@ -7,6 +7,7 @@ import AddExpense from './pages/AddExpense'
 import Bills from './pages/Bills'
 import Stats from './pages/Stats'
 import Settings from './pages/Settings'
+import SnakeGame from './pages/SnakeGame'
 
 /**
  * 主APP入口
@@ -23,6 +24,7 @@ function App() {
             <Route path="bills" element={<Bills />} />
             <Route path="stats" element={<Stats />} />
             <Route path="settings" element={<Settings />} />
+            <Route path="snake" element={<SnakeGame />} />
           </Route>
         </Routes>
       </HashRouter>
