@@ -5,5 +5,27 @@
       "Bash(sleep 12 && cat /c/Users/ad/AppData/Local/Temp/claude/d--cc-----app/18d11cdc-546b-402b-9402-3f143c54884f/tasks/b0fynwjt1.output 2>/dev/null | tail -10)",
       "Read(//c/Users/ad/AppData/Local/Temp/claude/d--cc-----app/18d11cdc-546b-402b-9402-3f143c54884f/tasks/**)"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash(git commit*)",
+        "hooks": [
+          {
+            "type": "agent",
+            "prompt": "用户想要执行 git commit。请阻止这个操作，告诉用户：'请不要直接执行 git commit，改用 gitcommit-agent 来处理提交。请对我说"帮我提交代码"，我会派守门员先跑测试和质量检查，通过后再提交。'"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash(git push*)",
+        "hooks": [
+          {
+            "type": "agent",
+            "prompt": "用户想要执行 git push。请阻止这个操作，告诉用户：'请使用 gitcommit-agent 来推送代码。对我说"帮我提交代码"即可。'"
+          }
+        ]
+      }
+    ]
   }
 }
