@@ -7,13 +7,13 @@
     ]
   },
   "hooks": {
-    "PermissionRequest": [
+    "PreToolUse": [
       {
         "matcher": "Bash(git commit*)",
         "hooks": [
           {
-            "type": "prompt",
-            "prompt": "返回 {ok: false, reason: '⛔ 直接执行 git commit 已被拦截。请用户对我说\"帮我提交代码\"，我会派 gitcommit-agent 守门员先跑测试和质量检查，通过后再提交。'}"
+            "type": "agent",
+            "prompt": "The user is trying to run git commit directly. You must block this. Tell them: Do not run git commit directly. Please say 'help me commit code' so I can launch the gitcommit-agent to run tests and quality checks first."
           }
         ]
       },
@@ -21,8 +21,8 @@
         "matcher": "Bash(git push*)",
         "hooks": [
           {
-            "type": "prompt",
-            "prompt": "返回 {ok: false, reason: '⛔ 直接执行 git push 已被拦截。请用户对我说\"帮我提交代码\"，我会派 gitcommit-agent 守门员处理。'}"
+            "type": "agent",
+            "prompt": "The user is trying to run git push directly. You must block this. Tell them: Do not run git push directly. Please say 'help me commit code' so I can launch the gitcommit-agent."
           }
         ]
       }
