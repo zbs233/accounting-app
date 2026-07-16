@@ -93,17 +93,24 @@ cat .claude/check-results/quality-result.json
 
 ### 第 5 步：通过 → 执行 Git 提交
 
+**提交前先创建白名单标记文件**，让 hook 放行守门员自己的 git 操作：
+
 ```bash
+touch .claude/gitcommit-agent-lock
 git add .
 git commit -m "第2步生成的提交信息"
 git push
+rm -f .claude/gitcommit-agent-lock
 ```
+
+> 如果 push 失败（无远程仓库），`rm -f` 仍然会执行，不会残留标记文件。
 
 ### 第 6 步：清理标记文件
 
-**无论通过还是拒绝，读完标记文件、做完判断之后，立刻删除标记文件**：
+**确保标记文件被删除**（无论成功或失败）：
 
 ```bash
+rm -f .claude/gitcommit-agent-lock
 rm -rf .claude/check-results/
 ```
 

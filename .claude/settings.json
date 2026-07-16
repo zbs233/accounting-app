@@ -9,20 +9,11 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash(git commit*)",
+        "matcher": "Bash",
         "hooks": [
           {
-            "type": "agent",
-            "prompt": "The user is trying to run git commit directly. You must block this. Tell them: Do not run git commit directly. Please say 'help me commit code' so I can launch the gitcommit-agent to run tests and quality checks first."
-          }
-        ]
-      },
-      {
-        "matcher": "Bash(git push*)",
-        "hooks": [
-          {
-            "type": "agent",
-            "prompt": "The user is trying to run git push directly. You must block this. Tell them: Do not run git push directly. Please say 'help me commit code' so I can launch the gitcommit-agent."
+            "type": "command",
+            "command": "if [ -f .claude/gitcommit-agent-lock ]; then exit 0; fi; grep -qE 'git (commit|push)' && echo 'BLOCKED: use gitcommit-agent' >&2 && exit 2; exit 0"
           }
         ]
       }
