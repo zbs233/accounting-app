@@ -21,3 +21,6 @@ Thumbs.db
 # IDE配置
 .vscode/
 .idea/
+
+# Claude配置（含本地路径）
+.claude/settings.local.json
