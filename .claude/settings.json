@@ -12,8 +12,8 @@
         "matcher": "Bash(git commit*)",
         "hooks": [
           {
-            "type": "command",
-            "command": "echo '⛔ 已拦截：请不要直接执行 git commit！请对我说\"帮我提交代码\"，我会派 gitcommit-agent 守门员先跑测试和质量检查，通过后再提交。' >&2 && exit 1"
+            "type": "prompt",
+            "prompt": "返回 {ok: false, reason: '⛔ 直接执行 git commit 已被拦截。请用户对我说\"帮我提交代码\"，我会派 gitcommit-agent 守门员先跑测试和质量检查，通过后再提交。'}"
           }
         ]
       },
@@ -21,8 +21,8 @@
         "matcher": "Bash(git push*)",
         "hooks": [
           {
-            "type": "command",
-            "command": "echo '⛔ 已拦截：请不要直接执行 git push！请对我说\"帮我提交代码\"，我会派 gitcommit-agent 守门员处理。' >&2 && exit 1"
+            "type": "prompt",
+            "prompt": "返回 {ok: false, reason: '⛔ 直接执行 git push 已被拦截。请用户对我说\"帮我提交代码\"，我会派 gitcommit-agent 守门员处理。'}"
           }
         ]
       }
