@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(sleep 12 && cat /c/Users/ad/AppData/Local/Temp/claude/d--cc-----app/18d11cdc-546b-402b-9402-3f143c54884f/tasks/b0fynwjt1.output 2>/dev/null | tail -10)",
+      "Read(//c/Users/ad/AppData/Local/Temp/claude/d--cc-----app/18d11cdc-546b-402b-9402-3f143c54884f/tasks/**)"
+    ]
+  }
+}
